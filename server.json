@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.specforge-dev/specforge-mcp",
+  "description": "Deterministic OpenAPI diffs, mock JSON, Polar/Stripe/GitHub/LS HMAC signing, and live webhook replay.",
+  "repository": {
+    "url": "https://github.com/specforge-dev/specforge-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://replay.specforge.dev/mcp"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "specforge-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server & stdio bridge for SpecForge: deterministic OpenAPI breaking-change diffs, mock JSON generation, Polar/Stripe/GitHub/Lemon Squeezy HMAC sign/verify, and live HTTPS webhook replay.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://specforge.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/specforge-dev/specforge-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/specforge-dev/specforge-mcp/issues"
+  },
+  "bin": {
+    "specforge-mcp": "./bin/specforge-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/bridge.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "openapi",
+    "swagger",
+    "json-schema",
+    "webhook",
+    "hmac",
+    "polar",
+    "stripe",
+    "lemonsqueezy",
+    "specforge"
+  ]
+}
