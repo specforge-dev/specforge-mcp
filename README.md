@@ -1,6 +1,10 @@
 # SpecForge MCP (`specforge-mcp`)
 
-Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic tools they cannot reliably run in their head:
+[![SpecForge MCP Audit](https://replay.specforge.dev/badge/mcp?url=https%3A%2F%2Freplay.specforge.dev%2Fmcp)](https://specforge.dev/tools/mcp-inspector?url=https%3A%2F%2Freplay.specforge.dev%2Fmcp)
+[![specforge-dev/specforge-mcp MCP server](https://glama.ai/mcp/servers/specforge-dev/specforge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/specforge-dev/specforge-mcp)
+[![SpecForge MCP connector](https://glama.ai/mcp/connectors/io.github.specforge-dev/specforge-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.specforge-dev/specforge-mcp)
+
+Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic tools (v1.1.0) they cannot reliably run in their head:
 
 - **`diff_openapi_specs`** — Breaking-change diff across OpenAPI 3.x, Swagger 2.0, and JSON Schema (JSON or Markdown)
 - **`generate_deterministic_mock`** — Schema-valid JSON mock fixtures from specs or endpoints
@@ -11,6 +15,16 @@ Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic
 - **`replay_captured_webhook`** — SSRF-hardened HTTPS replay to staging endpoints
 - **`audit_mcp_server`** — Live remote HTTPS MCP server health, discovery card, CORS, latency, schema validity, and per-tool token-bloat audit (`0–100` score + grade)
 - **`diff_mcp_tools`** — Breaking-change diff and token delta across two MCP `tools/list` snapshots (JSON + copyable Markdown report)
+
+## One-Click Install
+
+[![Install in Cursor](https://img.shields.io/badge/Install%20in-Cursor-000000?style=flat-square)](cursor://anysphere.cursor-deeplink/mcp/install?name=specforge&config=eyJ1cmwiOiJodHRwczovL3JlcGxheS5zcGVjZm9yZ2UuZGV2L21jcCJ9)
+[![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-007ACC?style=flat-square)](vscode:mcp/install?%7B%22name%22%3A%22specforge%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Freplay.specforge.dev%2Fmcp%22%7D)
+
+Direct deep links (copy/open locally if your Markdown viewer strips custom URI schemes):
+
+- **Cursor:** `cursor://anysphere.cursor-deeplink/mcp/install?name=specforge&config=eyJ1cmwiOiJodHRwczovL3JlcGxheS5zcGVjZm9yZ2UuZGV2L21jcCJ9`
+- **VS Code:** `vscode:mcp/install?%7B%22name%22%3A%22specforge%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Freplay.specforge.dev%2Fmcp%22%7D`
 
 ## Connect Directly (Recommended — Remote Streamable HTTP)
 
@@ -52,10 +66,22 @@ If your client only supports stdio transport:
 
 Override the endpoint with `SPECFORGE_MCP_URL` if self-hosting.
 
+## Glama MCP Server
+
+Try SpecForge MCP before installing via our [Glama MCP Server listing](https://glama.ai/mcp/servers/specforge-dev/specforge-mcp) and hosted [Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.specforge-dev/specforge-mcp):
+
+- Browse all 9 tools and inspect the server's quality score
+- Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+<a href="https://glama.ai/mcp/servers/specforge-dev/specforge-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/specforge-dev/specforge-mcp/badges/card.svg" alt="SpecForge MCP server" />
+</a>
+
 ## Companion Resources
 
-- **Free Browser Studio (zero uploads):** https://specforge.dev/
+- **Live MCP Server Leaderboard:** https://specforge.dev/mcp-leaderboard
 - **Free Browser MCP Inspector & Tool Schema Diff:** https://specforge.dev/tools/mcp-inspector
+- **Free Browser Studio (zero uploads):** https://specforge.dev/
 - **Free Browser HMAC Verifier:** https://specforge.dev/tools/hmac-verifier
 - **Lemon Squeezy → Polar 2027 Migration Hub:** https://specforge.dev/tools/lemon-squeezy-to-polar-migration
 - **GitHub Actions Marketplace PR Gate:** https://github.com/marketplace/actions/specforge-openapi-diff-gate
