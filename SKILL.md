@@ -1,6 +1,6 @@
 ---
 name: specforge-mcp
-description: Use SpecForge MCP tools for deterministic OpenAPI breaking-change diffs, schema-valid mock JSON generation, Polar/Stripe/GitHub/Lemon Squeezy HMAC signing and verification, and live HTTPS webhook capture & replay.
+description: Use SpecForge MCP tools for deterministic OpenAPI breaking-change diffs, schema-valid mock JSON generation, Polar/Stripe/GitHub/Lemon Squeezy HMAC signing and verification, live HTTPS webhook capture & replay, live MCP server token-bloat inspection, and MCP tool schema diffs.
 ---
 
 # SpecForge MCP Skill
@@ -9,9 +9,10 @@ Connect any MCP-capable coding agent (Cursor, Claude Code, Windsurf, VS Code, An
 
 - **Remote Streamable HTTP:** `https://replay.specforge.dev/mcp`
 - **Discovery Card:** `https://replay.specforge.dev/.well-known/mcp/server-card.json`
+- **Browser MCP Inspector & Schema Diff:** `https://specforge.dev/tools/mcp-inspector`
 - **Zero-dep stdio bridge:** `npx -y specforge-mcp`
 
-## Available Tools (7)
+## Available Tools (9)
 
 1. **`diff_openapi_specs`** — Compare two OpenAPI 3.x, Swagger 2.0, or JSON Schema strings (`baseSpec`, `candidateSpec`, optional `format: "json" | "markdown"`) to catch breaking changes before opening a PR.
 2. **`generate_deterministic_mock`** — Generate deterministic, schema-valid JSON mocks from an OpenAPI/Swagger spec (pass `path` + `method` + optional `statusCode`) or raw JSON Schema.
@@ -20,6 +21,8 @@ Connect any MCP-capable coding agent (Cursor, Claude Code, Windsurf, VS Code, An
 5. **`create_replay_inbox`** — Provision a live HTTPS webhook inbox at `https://replay.specforge.dev/in/<id>` (25 events free, 2,500 Pro `$19/mo`, 25,000 Team `$39/mo`).
 6. **`list_captured_webhooks`** — Inspect captured payloads, headers, detected providers, and HMAC verification verdicts inside an inbox.
 7. **`replay_captured_webhook`** — Replay a captured webhook with original headers and raw bytes to a public HTTPS staging endpoint (SSRF-hardened).
+8. **`audit_mcp_server`** — Inspect a live remote HTTPS MCP server (`url`, SSRF-hardened) for CORS headers, `/.well-known/mcp/server-card.json` discovery, `initialize` (`2025-03-26`) and `tools/list` health, latency, per-tool token estimates (`> 800` token bloat flags), missing descriptions or invalid schemas, and a deterministic `0–100` score (`A`–`F`) with remediation recommendations.
+9. **`diff_mcp_tools`** — Diff two MCP `tools/list` snapshots (`baseTools`, `candidateTools` — arrays, `{ tools: [...] }` objects, or JSON strings) to detect breaking changes (`TOOL_REMOVED`, `REQUIRED_PARAM_ADDED`, `PARAM_REMOVED`, `PARAM_TYPE_CHANGED`, `ENUM_VALUE_REMOVED`), non-breaking updates (`TOOL_ADDED`, `OPTIONAL_PARAM_ADDED`, `DESCRIPTION_UPDATED`), token delta, and a copyable Markdown report.
 
 ## Recommended Agent Workflows
 
@@ -31,3 +34,6 @@ Never guess HMAC signatures in LLM output. Call `sign_webhook_headers` with your
 
 ### 3. Live Staging Webhook Debugging
 Call `create_replay_inbox` with an optional `signingSecret`, point Polar/Stripe/GitHub/Lemon Squeezy at the returned `ingestUrl`, inspect incoming headers and signature verdicts with `list_captured_webhooks`, and replay events to staging with `replay_captured_webhook`.
+
+### 4. Pre-Release MCP Server Audit & Tool Schema Diff
+Before shipping changes to an MCP server, call `audit_mcp_server` against its public HTTPS endpoint to catch missing discovery cards, CORS issues, or bloated tool definitions (`> 800` estimated tokens). Then call `diff_mcp_tools` comparing the previous and candidate `tools/list` JSON to verify zero unintended breaking changes and check the token delta (or run it locally in your browser at `https://specforge.dev/tools/mcp-inspector`).

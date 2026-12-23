@@ -11,18 +11,32 @@ const rootDir = path.resolve(__dirname, '..');
 
 test('server.json and SKILL.md metadata are valid and consistent', async () => {
   const pkg = JSON.parse(await readFile(path.join(rootDir, 'package.json'), 'utf8'));
-  const server = JSON.parse(await readFile(path.join(rootDir, 'server.json'), 'utf8'));
+  const serverRaw = await readFile(path.join(rootDir, 'server.json'));
+  assert.notEqual(serverRaw[0], 0xef, 'server.json must not have a UTF-8 BOM');
+  const server = JSON.parse(serverRaw.toString('utf8'));
   const skill = await readFile(path.join(rootDir, 'SKILL.md'), 'utf8');
+  const readme = await readFile(path.join(rootDir, 'README.md'), 'utf8');
 
   assert.equal(pkg.name, 'specforge-mcp');
+  assert.equal(pkg.version, '1.1.0');
+  assert.equal(server.version, '1.1.0');
   assert.equal(pkg.version, server.version);
   assert.equal(pkg.license, 'MIT');
   assert.equal(server.name, 'io.github.specforge-dev/specforge-mcp');
+  assert.equal(server.repository.id, '1507465587');
+  assert.ok(server.description.length <= 100, `server.json description exceeds 100 chars (${server.description.length})`);
   assert.equal(server.remotes[0].type, 'streamable-http');
   assert.equal(server.remotes[0].url, 'https://replay.specforge.dev/mcp');
   assert.match(skill, /diff_openapi_specs/);
   assert.match(skill, /sign_webhook_headers/);
   assert.match(skill, /replay_captured_webhook/);
+  assert.match(skill, /audit_mcp_server/);
+  assert.match(skill, /diff_mcp_tools/);
+  assert.match(skill, /Available Tools \(9\)/);
+  assert.match(skill, /https:\/\/specforge\.dev\/tools\/mcp-inspector/);
+  assert.match(readme, /audit_mcp_server/);
+  assert.match(readme, /diff_mcp_tools/);
+  assert.match(readme, /https:\/\/specforge\.dev\/tools\/mcp-inspector/);
 });
 
 test('stdio bridge forwards JSON-RPC requests to SPECFORGE_MCP_URL and handles notifications', async () => {
