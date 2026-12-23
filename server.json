@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.specforge-dev/specforge-mcp",
   "title": "SpecForge OpenAPI Diff & Webhook Replay MCP",
-  "description": "OpenAPI & MCP audit/diff, mock JSON, Polar/Stripe/GitHub/LS HMAC & live webhook replay.",
+  "description": "MCP token-bloat scorer/slimmer, OpenAPI diff, mock JSON, HMAC & webhook replay.",
   "repository": {
     "url": "https://github.com/specforge-dev/specforge-mcp",
     "source": "github",
     "id": "1507465587"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://specforge.dev",
   "remotes": [
     {

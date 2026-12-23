@@ -18,8 +18,8 @@ test('server.json and SKILL.md metadata are valid and consistent', async () => {
   const readme = await readFile(path.join(rootDir, 'README.md'), 'utf8');
 
   assert.equal(pkg.name, 'specforge-mcp');
-  assert.equal(pkg.version, '1.1.0');
-  assert.equal(server.version, '1.1.0');
+  assert.equal(pkg.version, '1.2.0');
+  assert.equal(server.version, '1.2.0');
   assert.equal(pkg.version, server.version);
   assert.equal(pkg.license, 'MIT');
   assert.equal(server.name, 'io.github.specforge-dev/specforge-mcp');
@@ -37,6 +37,8 @@ test('server.json and SKILL.md metadata are valid and consistent', async () => {
   assert.match(readme, /audit_mcp_server/);
   assert.match(readme, /diff_mcp_tools/);
   assert.match(readme, /https:\/\/specforge\.dev\/tools\/mcp-inspector/);
+  assert.match(skill, /LEAN/);
+  assert.match(readme, /LEAN/);
 });
 
 test('stdio bridge forwards JSON-RPC requests to SPECFORGE_MCP_URL and handles notifications', async () => {

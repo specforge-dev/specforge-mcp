@@ -4,7 +4,7 @@
 [![specforge-dev/specforge-mcp MCP server](https://glama.ai/mcp/servers/specforge-dev/specforge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/specforge-dev/specforge-mcp)
 [![SpecForge MCP connector](https://glama.ai/mcp/connectors/io.github.specforge-dev/specforge-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.specforge-dev/specforge-mcp)
 
-Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic tools (v1.1.0) they cannot reliably run in their head:
+Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic tools (v1.2.0) they cannot reliably run in their head:
 
 - **`diff_openapi_specs`** — Breaking-change diff across OpenAPI 3.x, Swagger 2.0, and JSON Schema (JSON or Markdown)
 - **`generate_deterministic_mock`** — Schema-valid JSON mock fixtures from specs or endpoints
@@ -13,7 +13,7 @@ Give **Claude Code, Cursor, Windsurf, VS Code, and Antigravity** 9 deterministic
 - **`create_replay_inbox`** — Provision a live HTTPS webhook inbox at `https://replay.specforge.dev/in/<id>`
 - **`list_captured_webhooks`** — Inspect incoming payloads, headers, and HMAC verification verdicts
 - **`replay_captured_webhook`** — SSRF-hardened HTTPS replay to staging endpoints
-- **`audit_mcp_server`** — Live remote HTTPS MCP server health, discovery card, CORS, latency, schema validity, and per-tool token-bloat audit (`0–100` score + grade)
+- **`audit_mcp_server`** — Live remote HTTPS MCP server health, discovery card, CORS, latency, schema validity, and deterministic **token-bloat scorer & schema slimmer** (`LEAN` / `MODERATE` / `BLOATED` grade, per-tool token breakdown, top offenders, slimmed schema preview, and tool-pack split savings alongside the `0–100` score)
 - **`diff_mcp_tools`** — Breaking-change diff and token delta across two MCP `tools/list` snapshots (JSON + copyable Markdown report)
 
 ## One-Click Install
@@ -85,7 +85,8 @@ Try SpecForge MCP before installing via our [Glama MCP Server listing](https://g
 - **Free Browser HMAC Verifier:** https://specforge.dev/tools/hmac-verifier
 - **Lemon Squeezy → Polar 2027 Migration Hub:** https://specforge.dev/tools/lemon-squeezy-to-polar-migration
 - **GitHub Actions Marketplace PR Gate:** https://github.com/marketplace/actions/specforge-openapi-diff-gate
-- **Webhook Replay SaaS (Free 25 events / Pro `$19/mo` / Team `$39/mo`):** https://replay.specforge.dev/
+- **Webhook Replay SaaS + Zero-Signup Instant Bin (`https://replay.specforge.dev/`):** Instant bin URLs with Stripe/GitHub/Shopify/Polar HMAC badges, `localhost` `curl`/Node replay snippets, and `n8n` DLQ JSON export (`25894` / `26087`) — plus persistent Free 25 events / Pro `$19/mo` / Team `$39/mo`
+- **Optic → SpecForge Migration Guide:** https://specforge.dev/tools/optic-to-specforge-migration
 - **EdgeKit (`$49` Solo / `$149` Studio):** https://specforge.dev/edgekit
 - **n8n Webhook Reliability Pack (`$29`):** https://specforge.dev/n8n-webhook-pack
 
