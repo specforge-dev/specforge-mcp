@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "specforge": {
+      "url": "https://replay.specforge.dev/mcp"
+    }
+  }
+}
