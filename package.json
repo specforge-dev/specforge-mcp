@@ -1,7 +1,7 @@
 {
   "name": "specforge-mcp",
-  "version": "1.2.0",
-  "description": "Zero-dependency MCP server & stdio bridge for SpecForge (9 tools): deterministic MCP token-bloat scorer & schema slimmer (LEAN/MODERATE/BLOATED), MCP tool schema breaking-change diff, OpenAPI diffs, mock JSON, Polar/Stripe/GitHub/Shopify/Lemon Squeezy HMAC sign/verify, and live HTTPS webhook replay.",
+  "version": "1.3.0",
+  "description": "Zero-dependency MCP server & stdio bridge for SpecForge (12 tools): agent self-healing webhook bins & chaos HMAC minting (Polar/Stripe/GitHub/Shopify/Lemon Squeezy), MCP token-bloat & cache-determinism auditor, MCP schema diff, OpenAPI diffs, mock JSON, and live HTTPS webhook replay.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://specforge.dev/",

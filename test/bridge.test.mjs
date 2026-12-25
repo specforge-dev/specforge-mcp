@@ -15,11 +15,12 @@ test('server.json and SKILL.md metadata are valid and consistent', async () => {
   assert.notEqual(serverRaw[0], 0xef, 'server.json must not have a UTF-8 BOM');
   const server = JSON.parse(serverRaw.toString('utf8'));
   const skill = await readFile(path.join(rootDir, 'SKILL.md'), 'utf8');
+  const nestedSkill = await readFile(path.join(rootDir, 'skills/specforge-mcp/SKILL.md'), 'utf8');
   const readme = await readFile(path.join(rootDir, 'README.md'), 'utf8');
 
   assert.equal(pkg.name, 'specforge-mcp');
-  assert.equal(pkg.version, '1.2.0');
-  assert.equal(server.version, '1.2.0');
+  assert.equal(pkg.version, '1.3.0');
+  assert.equal(server.version, '1.3.0');
   assert.equal(pkg.version, server.version);
   assert.equal(pkg.license, 'MIT');
   assert.equal(server.name, 'io.github.specforge-dev/specforge-mcp');
@@ -27,15 +28,22 @@ test('server.json and SKILL.md metadata are valid and consistent', async () => {
   assert.ok(server.description.length <= 100, `server.json description exceeds 100 chars (${server.description.length})`);
   assert.equal(server.remotes[0].type, 'streamable-http');
   assert.equal(server.remotes[0].url, 'https://replay.specforge.dev/mcp');
+  assert.equal(skill, nestedSkill, 'SKILL.md and skills/specforge-mcp/SKILL.md must stay in sync');
   assert.match(skill, /diff_openapi_specs/);
   assert.match(skill, /sign_webhook_headers/);
   assert.match(skill, /replay_captured_webhook/);
   assert.match(skill, /audit_mcp_server/);
   assert.match(skill, /diff_mcp_tools/);
-  assert.match(skill, /Available Tools \(9\)/);
+  assert.match(skill, /create_webhook_bin/);
+  assert.match(skill, /poll_bin_events/);
+  assert.match(skill, /mint_signed_test_webhook/);
+  assert.match(skill, /Available Tools \(12\)/);
   assert.match(skill, /https:\/\/specforge\.dev\/tools\/mcp-inspector/);
   assert.match(readme, /audit_mcp_server/);
   assert.match(readme, /diff_mcp_tools/);
+  assert.match(readme, /create_webhook_bin/);
+  assert.match(readme, /poll_bin_events/);
+  assert.match(readme, /mint_signed_test_webhook/);
   assert.match(readme, /https:\/\/specforge\.dev\/tools\/mcp-inspector/);
   assert.match(skill, /LEAN/);
   assert.match(readme, /LEAN/);
